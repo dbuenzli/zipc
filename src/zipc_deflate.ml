@@ -595,7 +595,7 @@ let rec read_block_symbols d hlitlen hdist =
   if sym < litlen_end_of_block_sym
   then (Buf.add_uint8 d.dst sym; read_block_symbols d hlitlen hdist) else
   if sym = litlen_end_of_block_sym then () else
-  if sym > hlitlen.max_sym || sym > litlen_sym_max || hlitlen.max_sym = -1
+  if sym > hlitlen.max_sym || sym > litlen_sym_max || hdist.Huffman.max_sym = -1
   then corrupted () else
   let length =
     let len = length_value_of_length_sym sym in

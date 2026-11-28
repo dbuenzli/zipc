@@ -8,6 +8,11 @@
   `Zipc_deflate.zlib_decompress`. Thanks to @ultramarineslopmachine
   for the report and the fix (#11).
 
+- Fix `Zipc_deflate` decompression functions: in dynamic blocks, error
+  gracefully instead of raising `Invalid_argument` when decoding a
+  distance code if there are no distance codes (#13 #14). Thanks to
+  @jeong-sik for the report and the test case.
+
 v0.2.0 2024-01-22 La Forclaz (VS)
 ---------------------------------
 

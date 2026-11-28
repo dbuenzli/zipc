@@ -86,6 +86,17 @@ let test_ranges () =
   check ~decompress:zlib_decompress z;
   ()
 
+let test_no_distance_codes () =
+  print_endline "Testing Zipc_deflate.inflate without distance codes";
+  (* Dynamic blocks whose distance code has a single length of zero,
+     RFC 1951 3.2.7. This is fine if the block only has literals but
+     corrupted if it has a length. *)
+  let literals = "\x05\xc0\x81\x08\x00\x00\x00\x00\x20\xd6\xfd\x25\x0e\x01" in
+  let length = "\x0d\xc0\x81\x08\x00\x00\x00\x00\x20\x7f\xeb\x2f\x00\x00" in
+  assert (Zipc_deflate.inflate literals = Ok "aaa");
+  assert (Result.is_error (Zipc_deflate.inflate length));
+  ()
+
 let test_crunched_trip () =
   let redeflate_recode z =
     let redeflate m acc = match Zipc.Member.kind m with
@@ -158,6 +169,7 @@ let main () =
   test_deflate_trip ~level:`None;
   test_decompresion_size_limits ();
   test_ranges ();
+  test_no_distance_codes ();
   test_crunched_trip ();
   print_endline "\027[32;1mSuccess!\027[m"
 

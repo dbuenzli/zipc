@@ -604,6 +604,7 @@ let rec read_block_symbols d hlitlen hdist =
     read_int d ~base ~bit_count:extra_bits
   in
   let dist =
+    if hdist.Huffman.max_sym = -1 then corrupted () else (* No dist. codes *)
     let sym = read_symbol d hdist in
     if sym > hdist.max_sym || sym > dist_sym_max then corrupted () else
     let dist = dist_value_of_sym.(sym) in

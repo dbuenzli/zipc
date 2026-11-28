@@ -8,6 +8,11 @@
   `Zipc_deflate.zlib_decompress`. Thanks to @ultramarineslopmachine
   for the report and the fix (#11).
 
+- Fix `Zipc_deflate` decompression functions raising `Invalid_argument`
+  instead of erroring on a dynamic block without distance codes that
+  has a length symbol. This also affected `Zipc.File.to_binary_string`
+  (#13).
+
 v0.2.0 2024-01-22 La Forclaz (VS)
 ---------------------------------
 
